@@ -1,6 +1,7 @@
 * {
   box-sizing: border-box;
 }
+/* /////////  Header  ///////////// */
 
 .header {
   display: flex;
@@ -45,4 +46,21 @@
   padding: 5px 10px;
   background-color: black;
   letter-spacing: 1.5px;
+}
+
+/* /////////  Main  ///////////// */
+
+.main-con {
+  padding: 0px 80px;
+  width: 600px;
+  margin: 0 auto;
+}
+
+.ing-con {
+  margin-top: 36px;
+  color: #333;
+}
+
+.ing-li {
+  color: #555;
 }
