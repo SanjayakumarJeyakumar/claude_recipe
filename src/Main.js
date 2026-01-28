@@ -1,8 +1,13 @@
 import { Fragment, useState } from "react";
+import Recipe from "./Recipe";
+import Ing from "./Ing";
+import InputContainer from "./InputContainer";
+
 
 function Main() {
-  const [ingredients, setIngredients] = useState([]);
+  const [ingredients, setIngredients] = useState(["all the main spices", "pasta", "ground beef", "tomato paste"]);
   const [textOnInput, setTextOnInput] = useState("");
+  const [showRecipe, setShowRecipe] = useState(false);
 
   function addIngredientsHandler(e) {
     e.preventDefault();
@@ -15,34 +20,14 @@ function Main() {
   return (
     <Fragment>
       <div className="main-con">
-        {" "}
-        <form onSubmit={addIngredientsHandler}>
-          <div className="input-con">
-            <input
-              type="text"
-              placeholder="eg. pizza"
-              className="input"
-              value={textOnInput}
-              onChange={(E) => setTextOnInput(E.target.value)}
-            />
-            <button className="input-btn">+ Add Ingredient</button>
-          </div>{" "}
-        </form>
-        <div className="ing-con">
-          {ingredients.length !== 0 && (
+        <InputContainer addIngredientsHandler={addIngredientsHandler} textOnInput={textOnInput} setTextOnInput={setTextOnInput} />
+          {ingredients.length !==0 && (
             <>
-              <h1>Ingredients on hand : </h1>
-              <ul>
-                {ingredients.map((e, i) => (
-                  <li className="ing-li" key={i}>
-                    {e}
-                  </li>
-                ))}
-              </ul>
+                <Ing ingredients={ingredients} setShowRecipe={setShowRecipe} />
+                <Recipe showRecipe={showRecipe} />
             </>
           )}
-        </div>
-      </div>
+         </div>
     </Fragment>
   );
 }
